@@ -1,0 +1,262 @@
+version: "0.1"
+meta:
+  slug: "arch"
+  title: "`rie-eval` v1.0.0 — Pure-Rust 4-Tier LLM/Agent Evaluation & Conformal Guardrail Engine"
+  subtitle: "3-Crate Zero-`unwrap()` Workspace (`rie-eval-core` · `rie-eval-jev` · `rie-eval`): L1/Cache -> L2 Lexical/RAG/Agent -> L3A Dual-Engine `Jev` + Mondrian Conformal -> L3B & L4 Meta-Eval"
+  domain: "LLM & Agent Evaluation"
+  stack: "Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · Tokio · Reqwest rustls · PyTorch L4 Golden Parity"
+  forbidden:
+    - "TODO"
+    - "TBD"
+    - "M2 Max"
+    - "M3 Max"
+theme:
+  preset: "editorial-light"
+canvas:
+  width: 1520
+  padding: 36
+diagram:
+  kind: "arch"
+  layers:
+    - id: "l1_intake"
+      name: "L1 Intake & Gates\n(`rie-eval-core`)"
+      tone: "blue"
+      height_weight: 1.05
+      nodes:
+        - id: "intake"
+          title: "Eval Payloads & Traces"
+          subtitle: "LLM JSON · SQL · RAG · Agent Traj"
+          shape: "card"
+          icon: "api"
+          col: 0.0
+          span: 3.5
+        - id: "sha_cache"
+          title: "`Sha256EvalCache`"
+          subtitle: "0.79 μs Hit · 1.26M/s · Exact Replay"
+          shape: "cache"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "l1_gates"
+          title: "L1 Deterministic Gates"
+          subtitle: "Strict Schema · SQL · Unit/Cite · 4.52 μs"
+          shape: "gateway"
+          icon: "auth"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l2_domain"
+      name: "L2 Lexical, RAG & Agent\n(Zero ML / Tokio)"
+      tone: "teal"
+      height_weight: 1.05
+      nodes:
+        - id: "agent_fsm"
+          title: "Agent FSM & State Diff"
+          subtitle: "Ping-Pong · Tamper · Merkle · 4.91 μs"
+          shape: "card"
+          icon: "agent"
+          col: 0.0
+          span: 3.5
+        - id: "rag_teds"
+          title: "RAG & Zhang-Shasha `TEDS`"
+          subtitle: "nDCG@k · ALCE · Table DOM · 37.7 μs"
+          shape: "card"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+        - id: "l2_lex"
+          title: "L2 Lexical & Polarity Diff"
+          subtitle: "Okapi BM25 · ROUGE-L · Polarity · 19.2 μs"
+          shape: "card"
+          icon: "vector"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l3a_jev"
+      name: "L3A Dual-Engine `Jev`\n(`rie-eval-jev`)"
+      tone: "purple"
+      height_weight: 1.1
+      nodes:
+        - id: "conformal"
+          title: "Mondrian Conformal Band"
+          subtitle: "MAP Platt · (τ_{low}, τ_{high}) · Defer"
+          shape: "gateway"
+          icon: "observability"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "burn_jev"
+          title: "`Burn 0.22.1 Flex` `Jev`"
+          subtitle: "4×5 EV · 0.42 μs/item · err 1.19e-7"
+          shape: "kernel"
+          icon: "gpu"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "candle_jev"
+          title: "`Candle 0.11` `Jev`"
+          subtitle: "4×5 EV · 2.82 μs/item · err 1.49e-7"
+          shape: "kernel"
+          icon: "llm"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l3b_runtime"
+      name: "Tokio Cascade & CLI\n(`rie-eval`)"
+      tone: "amber"
+      height_weight: 1.05
+      nodes:
+        - id: "l3b_http"
+          title: "`HttpL3bJudgeClient`"
+          subtitle: "Grey-Zone 12.7% · rustls · `.no_proxy()`"
+          shape: "cloud"
+          icon: "llm"
+          col: 0.0
+          span: 3.5
+        - id: "cascade_rt"
+          title: "Tokio 2-Tier Semaphore"
+          subtitle: "10k Funnel: 7.48× Cheaper · 7.69× Faster"
+          shape: "queue"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "ci_gate"
+          title: "CI PR Gate & 7-Cmd CLI"
+          subtitle: "Markdown Gate · 5.94 MiB Release Binary"
+          shape: "card"
+          icon: "terminal"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l4_stats"
+      name: "L4 Meta-Eval & Arena\n(`rie-eval-core`)"
+      tone: "slate"
+      height_weight: 1.0
+      nodes:
+        - id: "meta_drift"
+          title: "Meta-Eval & Drift Probes"
+          subtitle: "Rogan-Gladen · PPI++ · κ/α · PSI/KL"
+          shape: "card"
+          icon: "observability"
+          col: 0.0
+          span: 3.5
+        - id: "arena_passk"
+          title: "Davidson-BT & Pass^{k}"
+          subtitle: "132 Matches 164 μs · MVUE · Elo err 0.0"
+          shape: "card"
+          icon: "observability"
+          col: 4.25
+          span: 3.5
+        - id: "golden_l4"
+          title: "PyTorch L4 Golden Lock"
+          subtitle: "CUDA FP32 Fixture · SHA-256 · 16/16 Tests"
+          shape: "database"
+          icon: "python"
+          col: 8.5
+          span: 3.5
+  edges:
+    - from: "intake"
+      to: "sha_cache"
+      label: "SHA-256 Key"
+      kind: "main"
+      step: 1
+    - from: "sha_cache"
+      to: "l1_gates"
+      label: "Cache Miss"
+      kind: "main"
+      step: 2
+    - from: "l1_gates"
+      to: "l2_lex"
+      label: "Pass Schema"
+      kind: "main"
+      step: 3
+    - from: "l2_lex"
+      to: "candle_jev"
+      label: "L2 Ambiguous"
+      kind: "main"
+      step: 4
+    - from: "candle_jev"
+      to: "burn_jev"
+      label: "Parity ≤1.5e-7"
+      kind: "main"
+      step: 5
+    - from: "burn_jev"
+      to: "conformal"
+      label: "Calibrated p"
+      kind: "main"
+      step: 6
+    - from: "burn_jev"
+      to: "cascade_rt"
+      label: "L3A Verdict"
+      kind: "main"
+      step: 7
+    - from: "cascade_rt"
+      to: "ci_gate"
+      label: "PR Gate"
+      kind: "main"
+      step: 8
+    - from: "intake"
+      to: "agent_fsm"
+      label: "Tool Traces"
+      kind: "normal"
+    - from: "sha_cache"
+      to: "rag_teds"
+      label: "RAG / HTML"
+      kind: "normal"
+    - from: "rag_teds"
+      to: "burn_jev"
+      label: "ALCE / TEDS"
+      kind: "normal"
+    - from: "agent_fsm"
+      to: "conformal"
+      label: "FSM Signals"
+      kind: "normal"
+    - from: "conformal"
+      to: "l3b_http"
+      label: "Grey Escalate"
+      kind: "error"
+    - from: "l3b_http"
+      to: "cascade_rt"
+      label: "L3B Judge"
+      kind: "normal"
+    - from: "l1_gates"
+      to: "ci_gate"
+      label: "L1 Fast Fail"
+      kind: "error"
+      corridor: "right"
+      from_side: "right"
+      to_side: "right"
+    - from: "l3b_http"
+      to: "meta_drift"
+      label: "PSI / κ / α"
+      kind: "dashed"
+    - from: "cascade_rt"
+      to: "arena_passk"
+      label: "BT / Pass^{k}"
+      kind: "normal"
+    - from: "ci_gate"
+      to: "golden_l4"
+      label: "Golden Check"
+      kind: "dashed"
+    - from: "meta_drift"
+      to: "arena_passk"
+      label: "PPI++ CI"
+      kind: "dashed"
+    - from: "meta_drift"
+      to: "conformal"
+      label: "Recalibrate τ"
+      kind: "dashed"
+      corridor: "left"
+      from_side: "left"
+      to_side: "left"
+  legend:
+    - kind: "main"
+      label: "4-Tier Funnel: Cache -> L1 -> L2 -> Jev -> Conformal -> Gate"
+    - kind: "normal"
+      label: "RAG/TEDS, Agent FSM, Arena & L3B Merge"
+    - kind: "dashed"
+      label: "Drift Telemetry, PyTorch Lock & τ Recalibration"
+    - kind: "error"
+      label: "L1 Fast-Fail & Grey-Zone L3B Escalation"
