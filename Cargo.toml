@@ -1,0 +1,42 @@
+[workspace]
+members = [
+  "crates/rie-eval-core",
+  "crates/rie-eval-jev",
+  "crates/rie-eval",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/dioxuspress/rie-eval"
+homepage = "https://rustineverything.app/course/ai-evaluation"
+authors = ["DioxusPress Contributors"]
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[workspace.dependencies]
+burn = { version = "0.22.1", default-features = false, features = ["std", "flex"] }
+candle-core = "0.11.0"
+candle-nn = "0.11.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rie-eval-core = { path = "crates/rie-eval-core" }
+rie-eval-jev = { path = "crates/rie-eval-jev" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

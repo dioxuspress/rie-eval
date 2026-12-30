@@ -1,0 +1,17 @@
+[package]
+name = "rie-eval-core"
+description = "Zero-ML, zero-async pure-Rust LLM/Agent evaluation kernels: L1/L2 gates, SHA-256 idempotent cache, statistical power, PPI++, Pass@k/Pass^k, Davidson-BT MLE, Krippendorff's alpha, PSI drift, RAG/ALCE, Zhang-Shasha TEDS, and Agent trajectory pathology FSM."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

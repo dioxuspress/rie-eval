@@ -1,0 +1,19 @@
+[package]
+name = "rie-eval-jev"
+description = "Dual-engine Candle 0.11.0 & Burn 0.22.1 Flex multi-aspect Jev expected-value judge heads with Platt calibration and Mondrian split conformal routing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+burn.workspace = true
+candle-core.workspace = true
+candle-nn.workspace = true
+rie-eval-core.workspace = true
+serde.workspace = true
