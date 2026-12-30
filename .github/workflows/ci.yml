@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint-boundary-test-and-bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy workspace (zero unwrap/expect)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Enforce 3-crate zero-pollution dependency boundaries
+        run: |
+          cargo check -p rie-eval-core --all-targets
+          cargo check -p rie-eval-jev --all-targets
+          python3 - <<'PY'
+          import subprocess, sys
+          core_tree = subprocess.check_output(
+            ["cargo", "tree", "-p", "rie-eval-core", "--prefix", "none"], text=True
+          )
+          for banned in ("burn", "candle", "tokio", "reqwest"):
+            if any(line.startswith(banned) for line in core_tree.splitlines()):
+              sys.exit(f"Boundary violation: rie-eval-core depends on {banned}")
+          jev_tree = subprocess.check_output(
+            ["cargo", "tree", "-p", "rie-eval-jev", "--prefix", "none"], text=True
+          )
+          for banned in ("tokio", "reqwest"):
+            if any(line.startswith(banned) for line in jev_tree.splitlines()):
+              sys.exit(f"Boundary violation: rie-eval-jev depends on {banned}")
+          print("3-crate dependency boundaries verified cleanly.")
+          PY
+
+      - name: Run full workspace unit & 8-chapter offline integration tests
+        run: cargo test --workspace
+
+      - name: Syntax-check Python reference & benchmark scripts
+        run: |
+          python3 -m py_compile reference/python/export_rie_eval_v1_golden.py reference/python/meta_eval_and_drift_l4.py scripts/run_offline_benchmarks.py
+
+      - name: Run offline parity & microbenchmark verification gate
+        run: python3 scripts/run_offline_benchmarks.py --profile debug --verify-only
+
+      - name: Smoke-test all production CLI subcommands
+        run: |
+          cargo run -p rie-eval -- verify-golden
+          cargo run -p rie-eval -- cascade --markdown
+          cargo run -p rie-eval -- arena
+          cargo run -p rie-eval -- pass-k --n 8 --c 6 --k 5
+          cargo run -p rie-eval -- drift
+          cargo run -p rie-eval -- teds --demo

@@ -121,3 +121,15 @@ async fn test_all_eight_chapters_end_to_end_offline() -> BoxResult<()> {
   assert_eq!(drift.status, DriftAlarmStatus::RedDriftRecalibrateNow);
   Ok(())
 }
+
+#[tokio::test]
+async fn test_offline_benchmark_verify_only_gate() -> BoxResult<()> {
+  let fixture_path = resolve_default_fixture_path();
+  let rep = rie_eval::bench::run_offline_benchmark_suite(&fixture_path, Some(20), true).await?;
+  assert!(rep.all_gates_passed);
+  assert!(rep.l1_gate_and_provenance.throughput_per_sec > 0.0);
+  assert!(rep.l3a_candle_jev_batch16.throughput_per_sec > 0.0);
+  assert!(rep.l3a_burn_flex_jev_batch16.throughput_per_sec > 0.0);
+  assert!(rep.pyramid_10k_economics.cost_reduction_ratio > 5.0);
+  Ok(())
+}

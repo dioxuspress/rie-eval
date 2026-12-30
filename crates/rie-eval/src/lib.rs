@@ -8,7 +8,9 @@
 //! - [`cascade`]: Tokio two-tier `Semaphore` four-tier short-circuit cascade, `Reqwest .no_proxy()`
 //!   HTTP judge client, local mock L3B server, and CI PR Markdown regression gate.
 //! - [`golden`]: End-to-end NVIDIA L4 PyTorch IEEE-754 FP32 golden fixture verification suite.
+//! - [`bench`]: Zero-external-dependency offline latency, throughput, and pyramid cost benchmarks.
 
+pub mod bench;
 pub mod cascade;
 pub mod golden;
 

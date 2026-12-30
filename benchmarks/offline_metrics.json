@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-30T02:57:50Z",
+  "profile": "release",
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "platform": "Darwin arm64",
+  "cpu_count": 12,
+  "binary_bytes": 6229056,
+  "binary_mib": 5.94,
+  "build_elapsed_s": 141.32,
+  "suite_wall_s": 0.27,
+  "metrics": {
+    "verify_only": false,
+    "all_gates_passed": true,
+    "golden_parity": {
+      "fixture_export_backend": "pytorch_2.14.1+cu130_cuda_ieee754_fp32",
+      "fixture_sha256": "d7e802b88d53b384b28691c2e27d19f9c966d5489ae32f1064e4ac40721aa641",
+      "fixture_file_sha256": "858b7e68b265bfb2808a6ac7f840ebcf82e1713c0fad12122702be474e32bfef",
+      "candle_calibrated_prob_max_err": 1.4901161e-07,
+      "burn_calibrated_prob_max_err": 1.1920929e-07,
+      "candle_vs_burn_prob_max_err": 1.4901161e-07,
+      "davidson_bt_theta_max_err": 5.551115123125783e-17,
+      "davidson_bt_elo_max_err": 0.0,
+      "pass_k_max_abs_err": 1.1102230246251565e-16,
+      "kappa_abs_err": 0.0,
+      "krippendorff_ordinal_abs_err": 1.1102230246251565e-16,
+      "psi_minus_jeffreys_abs_err": 1.1102230246251565e-16,
+      "cascade_kappa": 1.0,
+      "cascade_cache_hits": 1,
+      "cascade_all_tiers_matched": true
+    },
+    "l1_gate_and_provenance": {
+      "iterations": 5000,
+      "total_ms": 22.599,
+      "mean_us": 4.52,
+      "throughput_per_sec": 221244.2
+    },
+    "sha256_cache_hit": {
+      "iterations": 20000,
+      "total_ms": 15.871,
+      "mean_us": 0.794,
+      "throughput_per_sec": 1260127.0
+    },
+    "l2_lexical_bm25_polarity": {
+      "iterations": 1500,
+      "total_ms": 28.757,
+      "mean_us": 19.172,
+      "throughput_per_sec": 52160.6
+    },
+    "l3a_candle_jev_batch16": {
+      "iterations": 1000,
+      "total_ms": 45.191,
+      "mean_us": 2.824,
+      "throughput_per_sec": 354052.1
+    },
+    "l3a_burn_flex_jev_batch16": {
+      "iterations": 1000,
+      "total_ms": 6.701,
+      "mean_us": 0.419,
+      "throughput_per_sec": 2387644.2
+    },
+    "davidson_bt_mle_132_matches": {
+      "iterations": 400,
+      "total_ms": 65.7,
+      "mean_us": 164.249,
+      "throughput_per_sec": 6088.3
+    },
+    "rag_alce_and_teds": {
+      "iterations": 1500,
+      "total_ms": 56.487,
+      "mean_us": 37.658,
+      "throughput_per_sec": 26554.7
+    },
+    "agent_pathology_and_outcome_diff": {
+      "iterations": 1500,
+      "total_ms": 7.366,
+      "mean_us": 4.91,
+      "throughput_per_sec": 203649.9
+    },
+    "pyramid_10k_economics": {
+      "total_eval_items": 10000,
+      "monolithic_all_l3b_cost_usd": 65.0,
+      "monolithic_wall_sec_c32": 578.13,
+      "four_tier_pyramid_cost_usd": 8.69,
+      "four_tier_wall_sec_c32": 75.21,
+      "cost_reduction_ratio": 7.48,
+      "speedup_ratio": 7.69,
+      "l3b_escalation_share_pct": 12.67
+    }
+  }
+}
